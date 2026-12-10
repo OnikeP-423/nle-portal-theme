@@ -361,3 +361,31 @@ ul#djep-navigation li.selected a:visited {
   text-transform: uppercase;
   letter-spacing: .03em;
 }
+
+/* ---------- v1.2: planning forms easier to read ---------- */
+#djep-content table td, #djep-content table th {
+  border-color: #B9B8C4 !important;
+}
+#djep-content table[border], #djep-content table[border] td, #djep-content table[border] th,
+#djep-content .table-bordered, #djep-content .table-bordered td, #djep-content .table-bordered th {
+  border: 1px solid #B9B8C4 !important;
+}
+#djep-content table[border] tr:first-child > td,
+#djep-content .table-bordered tr:first-child > td {
+  background: #EFEFF5 !important;
+  color: var(--nle-midnight) !important;
+  font-weight: 600 !important;
+}
+#djep-content table[border] tr:nth-child(even) > td { background-color: #FAFAFC; }
+#djep-content td input[type=text], #djep-content td input[type=email], #djep-content td input[type=tel],
+#djep-content td input[type=number], #djep-content td input[type=date], #djep-content td input[type=time],
+#djep-content td select, #djep-content td textarea {
+  background: #FFFFFF !important;
+  border: 1px solid #A9A8B5 !important;
+  width: 100%;
+  min-height: 36px;
+}
+#djep-content .djep-planningformsbox tr > td, #djep-content .djep-viewplanningformdiv tr > td {
+  border-bottom: 1px solid #DCDBE2 !important;
+}
+#djep-content .questiontitle, #djep-content .djep-specialtitle { font-weight: 600 !important; color: var(--nle-midnight) !important; }
