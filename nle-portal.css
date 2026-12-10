@@ -408,3 +408,69 @@ ul#djep-navigation li.selected a:visited {
 }
 /* empty spacer columns DJEP adds to forms */
 #djep-content td:empty { padding: 0 !important; width: 0 !important; }
+
+/* ---------- v1.4: calendar date tile + readable "view information" forms ---------- */
+.calendar {
+  display: inline-block !important;
+  width: 66px !important;
+  border: 0 !important;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--nle-white) !important;
+  background-image: none !important;
+  box-shadow: inset 0 0 0 1px var(--nle-gray), 0 2px 6px rgba(7,5,17,.08);
+  text-align: center;
+  line-height: 1.1;
+  vertical-align: middle;
+}
+.calendar > span { display: block !important; }
+.calendar > .month {
+  background: var(--nle-violet) !important;
+  background-image: none !important;
+  color: var(--nle-white) !important;
+  font-family: 'Oswald', Arial, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-shadow: none !important;
+  padding: 4px 0 !important;
+}
+.calendar > .day {
+  color: var(--nle-midnight) !important;
+  font-family: 'Oswald', Arial, sans-serif !important;
+  font-size: 26px !important;
+  font-weight: 600 !important;
+  margin: 2px 0 0 !important;
+}
+.calendar > .year {
+  color: #6B6A75 !important;
+  font-size: 11px !important;
+  padding: 0 0 6px !important;
+}
+
+/* only collapse empty spacer cells on editable forms */
+#djep-content td:empty { padding: 8px 10px !important; width: auto !important; }
+#djep-content table:has(input, select, textarea) td:empty { padding: 0 !important; width: 0 !important; }
+
+/* read-only forms ("view information"): bring back a light grid */
+#djep-content table[border]:not(:has(input, select, textarea, a, img)),
+.djep-viewplanningformdiv table {
+  border-collapse: collapse !important;
+}
+#djep-content table[border]:not(:has(input, select, textarea, a, img)) td,
+#djep-content table[border]:not(:has(input, select, textarea, a, img)) th,
+.djep-viewplanningformdiv td, .djep-viewplanningformdiv th {
+  border: 1px solid #CFCED5 !important;
+  padding: 8px 12px !important;
+  height: 34px;
+}
+#djep-content table[border]:not(:has(input, select, textarea, a, img)) tr:first-child > td,
+.djep-viewplanningformdiv tr:first-child > td {
+  background: #F3F3F7 !important;
+  font-weight: 600 !important;
+  color: var(--nle-midnight) !important;
+}
+/* hide DJEP's spacer columns (odd columns) on read-only forms */
+#djep-content table[border]:not(:has(input, select, textarea, a, img)) td:nth-child(odd):empty,
+.djep-viewplanningformdiv td:nth-child(odd):empty { display: none !important; }
