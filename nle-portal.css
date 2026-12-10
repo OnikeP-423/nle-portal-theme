@@ -474,3 +474,13 @@ ul#djep-navigation li.selected a:visited {
 /* hide DJEP's spacer columns (odd columns) on read-only forms */
 #djep-content table[border]:not(:has(input, select, textarea, a, img)) td:nth-child(odd):empty,
 .djep-viewplanningformdiv td:nth-child(odd):empty { display: none !important; }
+
+/* ---------- v1.5: darker violet ---------- */
+:root {
+  --nle-violet: #3F42C9;
+  --nle-violet-dark: #2E3099;
+  --nle-violet-soft: #E8E8F8;
+}
+#djep-content input:focus, #djep-content select:focus, #djep-content textarea:focus {
+  box-shadow: 0 0 0 3px rgba(63,66,201,.2) !important;
+}
