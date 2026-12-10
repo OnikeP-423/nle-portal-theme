@@ -389,3 +389,22 @@ ul#djep-navigation li.selected a:visited {
   border-bottom: 1px solid #DCDBE2 !important;
 }
 #djep-content .questiontitle, #djep-content .djep-specialtitle { font-weight: 600 !important; color: var(--nle-midnight) !important; }
+
+/* ---------- v1.3: undo the v1.2 grid; keep bordered answer boxes ---------- */
+#djep-content table td, #djep-content table th { border-color: transparent !important; }
+#djep-content table[border], #djep-content table[border] td, #djep-content table[border] th,
+#djep-content .table-bordered, #djep-content .table-bordered td, #djep-content .table-bordered th {
+  border: 0 !important;
+}
+#djep-content table[border] tr:first-child > td,
+#djep-content .table-bordered tr:first-child > td,
+#djep-content table[border] tr:nth-child(even) > td {
+  background: transparent !important;
+  background-color: transparent !important;
+  font-weight: inherit !important;
+}
+#djep-content .djep-planningformsbox tr > td, #djep-content .djep-viewplanningformdiv tr > td {
+  border-bottom: 0 !important;
+}
+/* empty spacer columns DJEP adds to forms */
+#djep-content td:empty { padding: 0 !important; width: 0 !important; }
