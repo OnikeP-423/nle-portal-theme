@@ -354,3 +354,10 @@ ul#djep-navigation li.selected a:visited {
     display: block !important; width: 100%; margin: 6px 0 !important; white-space: normal;
   }
 }
+
+
+/* ---------- v1.1: page titles in all caps ---------- */
+#djep-content h1 {
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
