@@ -1,0 +1,356 @@
+/* =====================================================================
+   NEXT LEVEL EVENTS GROUP — DJEP Client Portal Theme  (v1.0, Dec 2026)
+   Linked from: DJEP > Website Tools > Client Portal Appearance > Use A Custom Theme
+   Brand kit v1.1 — Midnight #070511 · White #FFFFFF · Charcoal #27252F
+                    Violet #5558ED · Light gray #CFCED5
+   Fonts — Oswald (headings) · Roboto (body) · Open Sans Semibold (labels/CTAs)
+   Replaces the stock "Smoked Glass" theme. Status colors (balance due, paid,
+   alerts, confirmations) are kept recognizable on purpose.
+   ===================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Roboto:wght@400;500;700&family=Open+Sans:wght@600;700&display=swap');
+
+:root {
+  --nle-midnight: #070511;
+  --nle-white: #FFFFFF;
+  --nle-charcoal: #27252F;
+  --nle-violet: #5558ED;
+  --nle-violet-dark: #3F42C9;
+  --nle-violet-soft: #EEEEFD;
+  --nle-gray: #CFCED5;
+  --nle-surface: #F6F6F9;
+  --nle-radius: 14px;
+}
+
+/* ---------- Page ---------- */
+html { overflow-y: scroll; }
+body, body.djep-body {
+  background: var(--nle-midnight) radial-gradient(ellipse at top, #1C1846 0%, var(--nle-midnight) 55%) fixed !important;
+  background-image: radial-gradient(ellipse at top, #1C1846 0%, var(--nle-midnight) 55%) !important;
+  color: var(--nle-charcoal) !important;
+  font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif !important;
+  font-size: 15px !important;
+  line-height: 1.55;
+  margin: 0;
+  padding: 0 0 48px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--nle-violet); text-decoration: none; }
+a:hover { color: var(--nle-violet-dark); }
+* { outline: none; }
+
+/* ---------- Header / logo ---------- */
+#djep-header {
+  text-align: center;
+  padding: 36px 16px 20px !important;
+  background: transparent !important;
+}
+#djep-header img {
+  max-width: 280px !important;
+  max-height: 90px;
+  height: auto !important;
+  width: auto;
+}
+
+/* ---------- Main card ---------- */
+#djep-content {
+  max-width: 880px !important;
+  width: auto !important;
+  margin: 0 auto !important;
+  padding: 8px 28px 32px !important;
+  background: var(--nle-white) !important;
+  border-radius: var(--nle-radius);
+  box-shadow: 0 20px 60px rgba(0,0,0,.55) !important;
+  overflow: hidden;
+  color: var(--nle-charcoal) !important;
+}
+@media (max-width: 920px) {
+  #djep-content { margin: 0 12px !important; padding: 8px 16px 24px !important; }
+}
+
+/* ---------- Navigation (pills) ---------- */
+ul#djep-navigation {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: auto !important;
+  margin: 0 auto 18px !important;
+  padding: 0 12px !important;
+  max-width: 880px;
+  list-style: none !important;
+}
+ul#djep-navigation li {
+  float: none !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  text-indent: 0 !important;
+  list-style: none !important;
+}
+ul#djep-navigation li::marker { content: ""; }
+#djep-navigation a, ul#djep-navigation li a:link, ul#djep-navigation li a:visited {
+  display: inline-block !important;
+  width: auto !important;
+  height: auto !important;
+  line-height: 1 !important;
+  padding: 11px 20px !important;
+  border-radius: 999px;
+  border: 1px solid rgba(207,206,213,.28) !important;
+  background: rgba(255,255,255,.04) !important;
+  color: var(--nle-gray) !important;
+  font-family: 'Open Sans', Arial, sans-serif !important;
+  font-weight: 600;
+  font-size: 14px !important;
+  letter-spacing: .02em;
+  text-decoration: none !important;
+  transition: background .15s, color .15s, border-color .15s;
+}
+ul#djep-navigation li a:hover,
+ul#djep-navigation li.selected a:link,
+ul#djep-navigation li.selected a:visited {
+  background: var(--nle-violet) !important;
+  border-color: var(--nle-violet) !important;
+  color: var(--nle-white) !important;
+}
+
+/* ---------- Headings ---------- */
+#djep-content h1, #djep-content h2, #djep-content h3, .djep-h2 {
+  font-family: 'Oswald', Arial, sans-serif !important;
+  font-weight: 600 !important;
+  color: var(--nle-midnight) !important;
+  letter-spacing: .01em;
+  line-height: 1.15;
+}
+#djep-content h1 { font-size: 34px !important; margin: 26px 0 12px; }
+#djep-content h2 { font-size: 26px !important; }
+
+/* Section bars ("Your Upcoming Event", "Countdown", etc.) */
+.djep-titlebar, .djep-titlebarsmall {
+  display: block;
+  clear: both;
+  margin: 34px 0 14px !important;
+  padding: 0 0 8px 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 2px solid var(--nle-gray) !important;
+  color: var(--nle-midnight) !important;
+  font-family: 'Oswald', Arial, sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 19px !important;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  position: relative;
+}
+.djep-titlebar::after, .djep-titlebarsmall::after {
+  content: ""; position: absolute; left: 0; bottom: -2px;
+  width: 56px; height: 2px; background: var(--nle-violet);
+}
+.djep-titlebarsmaller {
+  width: auto !important;
+  margin: 18px 0 !important;
+  padding: 12px 16px !important;
+  background: var(--nle-surface) !important;
+  border: 0 !important;
+  border-left: 4px solid var(--nle-violet) !important;
+  border-radius: 8px;
+  color: var(--nle-charcoal) !important;
+  font-family: 'Open Sans', Arial, sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+}
+
+/* Status notices: keep their meaning, modernize the shape */
+.djep-titlebarsmallalert, .djep-titlebarconfirm, .djep-titlebarmusicconfirm,
+.djep-titlebarnotices, .djep-titlebarlockout {
+  width: auto !important;
+  margin: 16px 0 !important;
+  padding: 12px 16px !important;
+  border-radius: 8px;
+  border-width: 0 0 0 4px !important;
+  border-style: solid !important;
+  background-image: none !important;
+  font-family: 'Open Sans', Arial, sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+}
+.djep-titlebarsmallalert { background-color: #FDECEC !important; border-color: #D64545 !important; color: #8A1C1C !important; }
+.djep-titlebarconfirm, .djep-titlebarmusicconfirm { background-color: #E9F8F1 !important; border-color: #2E9E6B !important; color: #1B5E40 !important; }
+.djep-titlebarnotices { background-color: #FFF8E1 !important; border-color: #E0A100 !important; color: #6B4E00 !important; }
+.djep-titlebarlockout { background-color: #D64545 !important; border-color: #8A1C1C !important; color: #FFF !important; text-align: center; }
+
+/* ---------- Buttons ---------- */
+.djep-planeventbutton, .djep-eventdetailsbutton, .djep-paymentbutton,
+.djep-actionbutton, .djep-submit, .djep-guestsubmit, .djep-searchbutton,
+.djep-specialsongbutton, .djep-songideabutton, .djep-paginatebutton,
+.djep-readviewbutton, .djep-widgetaction, .djep-clipboardbutton,
+#djep-content input[type=submit], #djep-content input[type=button], #djep-content button,
+#djep-content .btn, #djep-content .btn-primary, #djep-content .btn-default {
+  display: inline-block;
+  margin: 4px !important;
+  padding: 10px 18px !important;
+  background: var(--nle-violet) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  color: var(--nle-white) !important;
+  font-family: 'Open Sans', Arial, sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  line-height: 1.2 !important;
+  text-align: center;
+  text-shadow: none !important;
+  text-decoration: none !important;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .15s, transform .05s;
+}
+.djep-planeventbutton:hover, .djep-eventdetailsbutton:hover, .djep-paymentbutton:hover,
+.djep-actionbutton:hover, .djep-submit:hover, .djep-guestsubmit:hover, .djep-searchbutton:hover,
+.djep-specialsongbutton:hover, .djep-songideabutton:hover, .djep-paginatebutton:hover,
+.djep-readviewbutton:hover, .djep-widgetaction:hover, .djep-clipboardbutton:hover,
+#djep-content input[type=submit]:hover, #djep-content input[type=button]:hover,
+#djep-content button:hover, #djep-content .btn:hover {
+  background: var(--nle-violet-dark) !important;
+  color: var(--nle-white) !important;
+}
+.djep-planeventbutton:active, .djep-actionbutton:active, #djep-content input[type=submit]:active { transform: translateY(1px); }
+
+/* Secondary buttons: outline */
+.djep-eventdetailsbutton, .djep-readviewbutton, .djep-paginatebutton {
+  background: var(--nle-white) !important;
+  color: var(--nle-violet) !important;
+  box-shadow: inset 0 0 0 2px var(--nle-violet) !important;
+}
+.djep-eventdetailsbutton:hover, .djep-readviewbutton:hover, .djep-paginatebutton:hover {
+  background: var(--nle-violet) !important;
+  color: var(--nle-white) !important;
+}
+.djep-logoutbutton, .djep-guestlogout {
+  background: var(--nle-charcoal) !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  color: var(--nle-white) !important;
+  text-shadow: none !important;
+  font-family: 'Open Sans', Arial, sans-serif !important;
+  font-weight: 600 !important;
+}
+.djep-toplistbuttons, .djep-toplistbuttons2, .djep-toplistbuttons3,
+.djep-toplistbuttons4, .djep-toplistbuttons5, .djep-toplistbutton_a {
+  background: var(--nle-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--nle-gray) !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+  color: var(--nle-charcoal) !important;
+  text-shadow: none !important;
+  font-family: 'Open Sans', Arial, sans-serif !important;
+  font-weight: 600 !important;
+}
+.djep-toplistbuttons2_active, .djep-toplistbuttons3_active, .djep-toplistbuttons4_active,
+.djep-music_selections_navigation-active, .djep-music_selections_navigation .selected {
+  background: var(--nle-violet) !important;
+  border-color: var(--nle-violet) !important;
+  color: var(--nle-white) !important;
+}
+
+/* ---------- Tables ---------- */
+#djep-content table { border-collapse: collapse; max-width: 100%; }
+#djep-content td, #djep-content th {
+  color: var(--nle-charcoal);
+  font-size: 15px;
+  padding: 8px 10px;
+  border-color: #E6E5EB !important;
+  vertical-align: middle;
+}
+.djep-table-headers, #djep-content th, #djep-content thead td {
+  background: var(--nle-surface) !important;
+  color: var(--nle-midnight) !important;
+  font-family: 'Open Sans', Arial, sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.djep-tablehover, .djep-tablehover1 { background-color: var(--nle-violet-soft) !important; color: var(--nle-charcoal) !important; }
+.djep-tablehover2 { background-color: transparent !important; }
+
+/* Money rows — keep the meaning, tone the colors to the palette */
+.djep-balanceduerow, .djep-balanceduerow span { background-color: #FFF4D6 !important; color: #8A5A00 !important; }
+.djep-balancepaidrow, .djep-balancepaidrow span { background-color: #E9F8F1 !important; color: #1B5E40 !important; }
+.djep-totalfeerow, .djep-totalfeerow span { background-color: var(--nle-violet-soft) !important; color: var(--nle-violet-dark) !important; }
+.djep-totaldepositrow, .djep-totaldepositrow span { background-color: #F1F0F4 !important; color: var(--nle-charcoal) !important; }
+
+/* ---------- Content boxes ---------- */
+.djep-welcometextbox, .djep-planningformsbox, .djep-timelinebox, .djep-ourcontactinfobox,
+.djep-paymenthistorybox, .djep-upcomingmeetingsbox, .djep-venueinfobox, .djep-staffingbox,
+.djep-viewtimelinebox, .djep-viewdocumentbox, .djep-viewplanningformdiv, .djep-totalfeebox,
+.djep-weddingnamesbox, .djep-viewweddingnamesbox, .djep-printbox, .djep-playlistbox {
+  background: var(--nle-white) !important;
+  background-image: none !important;
+  border: 1px solid #E6E5EB !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+  color: var(--nle-charcoal) !important;
+}
+#contactbox, #djep-contactbox { color: var(--nle-charcoal) !important; }
+
+/* Music request lists — light tints instead of stock rainbow */
+.djep-playlistboxmustplay { border-left: 4px solid #2E9E6B !important; }
+.djep-playlistboxplayifposs { border-left: 4px solid var(--nle-violet) !important; }
+.djep-playlistboxdonotplay { border-left: 4px solid #D64545 !important; }
+.djep-playlistboxdedications { border-left: 4px solid #E0A100 !important; }
+.djep-playlistboxonlyrequest { border-left: 4px solid var(--nle-gray) !important; }
+
+/* ---------- Form fields ---------- */
+#djep-content input[type=text], #djep-content input[type=email], #djep-content input[type=tel],
+#djep-content input[type=number], #djep-content input[type=date], #djep-content input[type=time],
+#djep-content input[type=password], #djep-content select, #djep-content textarea,
+.djep-textarea, .djep-textarea_todo, .djep-textarea_notes,
+.djep-timelinetextbox1, .djep-timelinetextbox2, .djep-timelinetextbox3 {
+  font-family: 'Roboto', Arial, sans-serif !important;
+  font-size: 15px !important;
+  color: var(--nle-charcoal) !important;
+  background: var(--nle-surface) !important;
+  border: 1px solid var(--nle-gray) !important;
+  border-radius: 8px !important;
+  padding: 8px 10px !important;
+  box-shadow: none !important;
+  max-width: 100%;
+  box-sizing: border-box;
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+#djep-content input:focus, #djep-content select:focus, #djep-content textarea:focus {
+  border-color: var(--nle-violet) !important;
+  box-shadow: 0 0 0 3px rgba(85,88,237,.18) !important;
+  background: var(--nle-white) !important;
+}
+#djep-content input[type=checkbox], #djep-content input[type=radio] { accent-color: var(--nle-violet); }
+
+/* ---------- jQuery UI widgets (date pickers, dialogs) ---------- */
+.ui-widget { font-family: 'Roboto', Arial, sans-serif !important; }
+.ui-widget-header { background: var(--nle-midnight) !important; border: 0 !important; color: var(--nle-white) !important; }
+.ui-state-active, .ui-widget-content .ui-state-active, .ui-state-highlight {
+  background: var(--nle-violet) !important; border-color: var(--nle-violet) !important; color: var(--nle-white) !important;
+}
+.ui-dialog { border-radius: 12px !important; overflow: hidden; }
+
+/* alertify pop-ups */
+.alertify { border-radius: 12px !important; border: 0 !important; box-shadow: 0 20px 60px rgba(0,0,0,.4) !important; }
+.alertify-button-ok { background: var(--nle-violet) !important; background-image: none !important; border: 0 !important; border-radius: 8px !important; text-shadow: none !important; box-shadow: none !important; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+  #djep-header { padding: 24px 12px 14px !important; }
+  #djep-header img { max-width: 220px !important; }
+  #djep-content h1 { font-size: 26px !important; }
+  #djep-navigation a { padding: 9px 14px !important; font-size: 13px !important; }
+  .djep-planeventbutton, .djep-eventdetailsbutton, .djep-paymentbutton, .djep-actionbutton {
+    display: block !important; width: 100%; margin: 6px 0 !important; white-space: normal;
+  }
+}
