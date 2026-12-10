@@ -484,3 +484,19 @@ ul#djep-navigation li.selected a:visited {
 #djep-content input:focus, #djep-content select:focus, #djep-content textarea:focus {
   box-shadow: 0 0 0 3px rgba(63,66,201,.2) !important;
 }
+
+/* ---------- v1.6: deep glow violet (matches the header glow) ---------- */
+:root {
+  --nle-violet: #1C1846;
+  --nle-violet-dark: #2E2870;
+  --nle-violet-soft: #ECEBF5;
+}
+#djep-content input:focus, #djep-content select:focus, #djep-content textarea:focus {
+  box-shadow: 0 0 0 3px rgba(28,24,70,.18) !important;
+}
+/* keep the active menu pill visible on the dark header */
+ul#djep-navigation li a:hover,
+ul#djep-navigation li.selected a:link,
+ul#djep-navigation li.selected a:visited {
+  border-color: rgba(255,255,255,.55) !important;
+}
